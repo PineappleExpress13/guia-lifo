@@ -1,0 +1,866 @@
+/* ---------- Colores y base ---------- */
+
+:root {
+  color-scheme: light dark;
+
+  --fondo: light-dark(#ffffff, #17161a);
+  --texto: light-dark(#18171c, #f3f1ec);
+  --tenue: light-dark(#5d5a66, #aeaab6);
+  --suave: light-dark(#f3f2f5, #232128);
+  --borde: light-dark(#d9d7de, #3b3843);
+  --amarillo: #ffd21f;
+  --negro: #18171c;
+
+  /* Líneas del plano */
+  --inicio: light-dark(#2f8f4e, #57c67a);
+  --cielo: light-dark(#0f86d6, #4db5ff);
+  --infierno: light-dark(#de3a22, #ff6b52);
+  --saber: light-dark(#a8640a, #e8a33d);
+  --agua: light-dark(#0b8f8c, #35c9c4);
+  --espacio: light-dark(#8a3fa0, #d38be6);
+  --desconocido: light-dark(#77737f, #8f8b98);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.5 Overpass, "Segoe UI", sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+h4 {
+  margin: 20px 0 8px;
+  font-size: 16px;
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cielo);
+  outline-offset: 2px;
+}
+
+small,
+.tenue {
+  color: var(--tenue);
+  font-size: 14px;
+}
+
+.ancho {
+  max-width: 1272px;
+  margin: auto;
+  padding-inline: 16px;
+}
+
+/* ---------- Cabecera, buscador y menú ---------- */
+
+.cabecera {
+  background: var(--amarillo);
+  color: var(--negro);
+}
+
+.cabecera .ancho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+  padding-block: 22px;
+}
+
+.cabecera h1 {
+  flex: 1 1 280px;
+  font-size: clamp(34px, 5vw, 52px);
+}
+
+.buscador {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 460px;
+}
+
+input[type="search"],
+select {
+  width: 100%;
+  height: 48px;
+  padding: 3px 14px 0;
+  border: 2px solid var(--texto);
+  border-radius: 10px;
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 16px;
+}
+
+.cabecera input[type="search"] {
+  border-color: var(--negro);
+}
+
+#resultados {
+  position: absolute;
+  z-index: 30;
+  inset: 54px 0 auto;
+  max-height: 340px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--fondo);
+  color: var(--texto);
+  box-shadow: 0 12px 40px #0005;
+}
+
+#resultados p {
+  padding: 14px;
+}
+
+#resultados button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+#resultados button:hover,
+#resultados button:focus {
+  background: var(--suave);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--negro);
+  color: #fff;
+}
+
+nav .ancho {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+nav a {
+  flex: none;
+  padding: 13px 14px 9px;
+  border-bottom: 4px solid transparent;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+nav a:hover,
+nav a.activo {
+  border-color: var(--amarillo);
+}
+
+/* ---------- Secciones y desplegables ---------- */
+
+details {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
+    content-visibility 0.3s allow-discrete;
+}
+
+details[open]::details-content {
+  height: auto;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.flecha {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 0 8px 5px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+
+details[open] > summary .flecha {
+  transform: rotate(225deg);
+}
+
+.seccion {
+  border-top: 1px solid var(--borde);
+}
+
+.seccion:first-child {
+  border: 0;
+}
+
+.seccion > summary:hover {
+  background: var(--suave);
+}
+
+.seccion > summary .ancho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 24px;
+}
+
+.seccion > summary p {
+  margin-top: 6px;
+  color: var(--tenue);
+}
+
+.seccion > summary .flecha {
+  width: 16px;
+  height: 16px;
+}
+
+.contenido {
+  padding-bottom: 44px;
+}
+
+.desplegable {
+  border-top: 1px solid var(--borde);
+}
+
+.desplegable > summary {
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 52px;
+  padding: 10px 4px;
+}
+
+.desplegable > summary:hover {
+  background: color-mix(in srgb, var(--texto) 6%, transparent);
+}
+
+.desplegable > summary b {
+  flex: none;
+  max-width: 70%;
+  font-size: 17px;
+}
+
+.desplegable > summary .avance {
+  flex: 1;
+  overflow: hidden;
+  color: var(--tenue);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desplegable > summary .dato {
+  flex: none;
+  color: var(--tenue);
+  font-size: 14px;
+}
+
+.desplegable > .cuerpo {
+  padding: 4px 4px 18px;
+}
+
+.desplegable .desplegable {
+  margin-left: 14px;
+}
+
+.desplegable.grupo > summary b {
+  font-size: 20px;
+}
+
+/* ---------- Controles ---------- */
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.controles.separados {
+  justify-content: space-between;
+}
+
+.controles > input,
+.controles > select {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.botones button,
+.nivel-numero button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px 14px 0;
+  border: 2px solid var(--texto);
+  border-radius: 10px;
+  background: none;
+  font-weight: 600;
+}
+
+.botones button:hover,
+.nivel-numero button:hover {
+  background: var(--suave);
+}
+
+.botones button.activo {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+.enlace {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Plano de mapas ---------- */
+
+.plano-marco {
+  margin-inline: -16px;
+  padding-inline: 16px;
+  overflow-x: auto;
+}
+
+#plano {
+  display: block;
+  width: 100%;
+  min-width: 1180px;
+  height: auto;
+  font: 600 14px Overpass, "Segoe UI", sans-serif;
+}
+
+#plano path {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#plano .via {
+  stroke-dasharray: 1;
+  animation: dibujar 1s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+#plano .via-discontinua {
+  stroke-dasharray: 3 14;
+  opacity: 0.9;
+}
+
+#plano .ruta {
+  stroke: var(--amarillo);
+  stroke-width: 4;
+  stroke-dasharray: 2 11;
+  animation: avanzar 0.8s linear infinite;
+}
+
+#plano .nombre-linea {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.parada {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aparecer 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+.parada circle {
+  fill: var(--fondo);
+  stroke-width: 5;
+  transition:
+    r 0.2s,
+    fill 0.2s;
+}
+
+/* Círculo invisible: agranda la zona que se puede tocar */
+.parada .zona-tactil {
+  fill: transparent;
+}
+
+.parada:hover .punto,
+.parada:focus-visible .punto {
+  r: 14px;
+}
+
+.parada.elegida .punto {
+  r: 15px;
+  fill: var(--amarillo);
+}
+
+.parada.resaltada .punto {
+  fill: var(--amarillo);
+}
+
+.parada text {
+  fill: var(--texto);
+  stroke: var(--fondo);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+}
+
+.parada .parada-nivel {
+  fill: var(--tenue);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.parada.elegida .parada-nombre {
+  font-weight: 800;
+}
+
+.parada:focus-visible .parada-nombre {
+  text-decoration: underline;
+}
+
+#plano.filtrado .parada:not(.resaltada) {
+  opacity: 0.22;
+}
+
+#plano.filtrado .via,
+#plano.filtrado .via-discontinua {
+  opacity: 0.3;
+}
+
+#tren {
+  fill: var(--texto);
+  pointer-events: none;
+}
+
+#tren .ventana-tren {
+  fill: var(--amarillo);
+}
+
+/* ---------- Ficha del mapa ---------- */
+
+.panel {
+  margin-top: 16px;
+  padding: clamp(18px, 2.6vw, 30px);
+  border-radius: 16px;
+  background: var(--suave);
+}
+
+.panel > * {
+  animation: subir 0.4s both;
+}
+
+.mapa-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+}
+
+.mapa-titulo h3 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.mapa-titulo b {
+  font-size: 19px;
+}
+
+.mapa-ruta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-block: 12px 18px;
+  font-size: 15px;
+}
+
+.criatura {
+  padding: 10px 0;
+  border-top: 1px solid var(--borde);
+}
+
+.criatura .fichas {
+  margin-top: 6px;
+}
+
+.aviso {
+  max-width: none;
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 2px dashed var(--borde);
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* ---------- Fichas de objetos ---------- */
+
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: start;
+  gap: 8px;
+}
+
+.ficha {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 12px 4px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: var(--fondo);
+  line-height: 1.25;
+  text-align: left;
+  transition:
+    transform 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+
+.ficha:hover {
+  border-color: var(--texto);
+  box-shadow: 0 4px 12px #0002;
+  transform: translateY(-2px);
+}
+
+.ficha b {
+  font-weight: 600;
+}
+
+.ficha small {
+  font-size: 13px;
+}
+
+.mercader {
+  color: var(--inicio);
+  font-weight: 600;
+}
+
+/* ---------- Niveles ---------- */
+
+.nivel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.nivel-numero {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nivel-numero output {
+  min-width: 2.1ch;
+  padding-top: 10px;
+  font-size: 76px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+#histograma {
+  display: block;
+  width: 100%;
+  height: 74px;
+}
+
+#histograma rect {
+  fill: var(--borde);
+  transition: fill 0.2s;
+}
+
+#histograma rect.activo {
+  fill: var(--infierno);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--infierno);
+}
+
+#nivel-experiencia {
+  margin-block: 6px 14px;
+}
+
+#nivel-novedades {
+  margin-top: 20px;
+}
+
+#nivel-novedades > * {
+  animation: subir 0.4s both;
+}
+
+/* ---------- Recetas ---------- */
+
+.receta {
+  display: grid;
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  gap: 12px 24px;
+  font-size: 15px;
+}
+
+.pierde {
+  color: var(--infierno);
+  font-weight: 600;
+}
+
+.conserva {
+  color: var(--inicio);
+  font-weight: 600;
+}
+
+/* ---------- Globo y ventana ---------- */
+
+#globo {
+  position: fixed;
+  z-index: 60;
+  max-width: 300px;
+  padding: 10px 14px 8px;
+  border-radius: 9px;
+  background: var(--texto);
+  color: var(--fondo);
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+  transition:
+    opacity 0.14s,
+    transform 0.14s;
+}
+
+#globo.visible {
+  opacity: 1;
+  transform: none;
+}
+
+dialog {
+  width: min(620px, calc(100vw - 24px));
+  max-height: 86vh;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+dialog[open] {
+  animation: subir 0.28s;
+}
+
+dialog::backdrop {
+  background: #000a;
+}
+
+#ventana-contenido {
+  padding: 26px;
+}
+
+#ventana-contenido h3 {
+  padding-right: 52px;
+  font-size: 28px;
+}
+
+#ventana-cerrar {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--suave);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.valores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 14px;
+}
+
+.valores b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+/* ---------- Pie ---------- */
+
+footer {
+  padding-block: 28px;
+  background: var(--negro);
+  color: #d6d3dc;
+  font-size: 15px;
+}
+
+footer a {
+  color: var(--amarillo);
+}
+
+footer p + p {
+  margin-top: 8px;
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes dibujar {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes avanzar {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- Pantallas pequeñas y accesibilidad ---------- */
+
+@media (max-width: 760px) {
+  .nivel,
+  .receta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desplegable > summary {
+    position: relative;
+    flex-wrap: wrap;
+    padding-right: 40px;
+  }
+
+  .desplegable > summary b {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+
+  .desplegable > summary .avance {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .desplegable > summary .flecha {
+    position: absolute;
+    top: 20px;
+    right: 4px;
+  }
+
+  .desplegable .desplegable {
+    margin-left: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  details::details-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}

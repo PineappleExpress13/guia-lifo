@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Guía de Lifo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--
+      Política de seguridad: el navegador solo permite los archivos de esta
+      carpeta y la tipografía de Google Fonts. La página no puede enviar datos
+      ni conectarse a ningún otro sitio.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'"
+    >
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+
+  <body>
+    <header class="cabecera">
+      <div class="ancho">
+        <h1>Guía de Lifo</h1>
+        <div class="buscador">
+          <input
+            type="search"
+            id="buscar"
+            placeholder="¿De dónde sale…? Prueba «Materia neutra»"
+            aria-label="Buscar un objeto"
+            autocomplete="off"
+          >
+          <div id="resultados"></div>
+        </div>
+      </div>
+    </header>
+
+    <nav aria-label="Secciones">
+      <div class="ancho">
+        <a href="#mapas">Mapas</a>
+        <a href="#niveles">Niveles</a>
+        <a href="#libros">Libros y recetas</a>
+        <a href="#mascotas">Mascotas</a>
+        <a href="#conjuntos">Conjuntos</a>
+        <a href="#vasallos">Vasallos</a>
+      </div>
+    </nav>
+
+    <main>
+      <details class="seccion" id="mapas" open>
+        <summary>
+          <div class="ancho">
+            <div>
+              <h2>Plano de mapas</h2>
+              <p>
+                Cada mapa se encuentra explorando la parada anterior. En Bosques se separan
+                las dos ramas. Toca una parada para ver la ruta y lo que suelta.
+              </p>
+            </div>
+            <i class="flecha"></i>
+          </div>
+        </summary>
+        <div class="ancho contenido">
+          <div class="controles separados">
+            <select id="elegir-mapa" aria-label="Elegir mapa"></select>
+            <input
+              type="search"
+              id="resaltar"
+              list="lista-hallazgos"
+              placeholder="Resaltar mapas que dan…"
+              aria-label="Resaltar los mapas que dan un objeto"
+            >
+            <datalist id="lista-hallazgos"></datalist>
+          </div>
+          <div class="plano-marco" id="plano-marco">
+            <svg id="plano" viewBox="0 0 1240 706" role="group" aria-label="Plano de mapas"></svg>
+          </div>
+          <p id="resaltados" class="tenue" role="status"></p>
+          <div class="panel" id="ficha-mapa" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <details class="seccion" id="niveles">
+        <summary>
+          <div class="ancho">
+            <div>
+              <h2>Qué se abre en cada nivel</h2>
+              <p>
+                Mapas, objetos que empiezan a salir trabajando, novedades del mercader y
+                equipo que ya te puedes poner.
+              </p>
+            </div>
+            <i class="flecha"></i>
+          </div>
+        </summary>
+        <div class="ancho contenido">
+          <div class="nivel">
+            <div class="nivel-numero">
+              <button id="nivel-menos" aria-label="Bajar un nivel">−</button>
+              <output id="nivel-actual" for="nivel-barra">1</output>
+              <button id="nivel-mas" aria-label="Subir un nivel">+</button>
+            </div>
+            <div>
+              <svg id="histograma" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <input type="range" id="nivel-barra" min="1" value="1" aria-label="Nivel">
+            </div>
+          </div>
+          <p class="tenue" id="nivel-experiencia"></p>
+          <div class="botones">
+            <button id="siguiente-novedad">Siguiente nivel con novedades</button>
+            <button id="siguiente-mapa">Siguiente mapa</button>
+          </div>
+          <div id="nivel-novedades"></div>
+        </div>
+      </details>
+
+      <details class="seccion" id="libros">
+        <summary>
+          <div class="ancho">
+            <div>
+              <h2>Libros y recetas</h2>
+              <p>
+                Abre un libro para ver qué enseña. Bajo cada ingrediente pone de dónde sale:
+                en verde, lo que vende el mercader.
+              </p>
+            </div>
+            <i class="flecha"></i>
+          </div>
+        </summary>
+        <div class="ancho contenido">
+          <div class="controles">
+            <input
+              type="search"
+              id="filtrar-libros"
+              placeholder="Libro, receta o ingrediente"
+              aria-label="Filtrar libros"
+            >
+            <div class="botones" id="tipos-libro"></div>
+          </div>
+          <div id="lista-libros"></div>
+        </div>
+      </details>
+
+      <details class="seccion" id="mascotas">
+        <summary>
+          <div class="ancho">
+            <div>
+              <h2>Mascotas</h2>
+              <p>Qué dan al nivel máximo, qué comen y de dónde salen, de más a menos fuertes.</p>
+            </div>
+            <i class="flecha"></i>
+          </div>
+        </summary>
+        <div class="ancho contenido" id="lista-mascotas"></div>
+      </details>
+
+      <details class="seccion" id="conjuntos">
+        <summary>
+          <div class="ancho">
+            <div>
+              <h2>Conjuntos</h2>
+              <p>Piezas y bonificaciones. Solo cuentan contra criaturas, nunca contra jugadores.</p>
+            </div>
+            <i class="flecha"></i>
+          </div>
+        </summary>
+        <div class="ancho contenido" id="lista-conjuntos"></div>
+      </details>
+
+      <details class="seccion" id="vasallos">
+        <summary>
+          <div class="ancho">
+            <div>
+              <h2>Vasallos</h2>
+              <p>Los cuatro, su zona, su arma y los recursos que traen.</p>
+            </div>
+            <i class="flecha"></i>
+          </div>
+        </summary>
+        <div class="ancho contenido" id="lista-vasallos"></div>
+      </details>
+    </main>
+
+    <footer>
+      <div class="ancho">
+        <p>
+          Guía hecha por fans, no oficial. Datos de la
+          <a href="https://beta.lifoproject.com/wikilifo.php">wiki de Lifo Project</a>
+          del 26 de diciembre de 2026; el juego está en beta y pueden cambiar.
+        </p>
+        <p>
+          Los nombres de las líneas del plano son inventados. La experiencia por nivel está
+          deducida de la clasificación. El % de éxito es el que mostraba la wiki y puede
+          variar con tu sabiduría. Sagrada escritura y Apocalipsis no salen en la wiki de la
+          beta: sus datos vienen del
+          <a href="https://github.com/lquesada/LifoSource">código abierto del Lifo original</a>
+          y en la beta podrían ser distintos.
+        </p>
+      </div>
+    </footer>
+
+    <div id="globo" role="tooltip"></div>
+
+    <dialog id="ventana" aria-labelledby="ventana-titulo">
+      <button id="ventana-cerrar" aria-label="Cerrar">×</button>
+      <div id="ventana-contenido"></div>
+    </dialog>
+
+    <script src="datos.js"></script>
+    <script src="guia.js"></script>
+  </body>
+</html>
